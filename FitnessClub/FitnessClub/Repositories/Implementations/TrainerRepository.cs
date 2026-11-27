@@ -5,14 +5,56 @@ using System.Text;
 using System.Threading.Tasks;
 using FitnessClub.Entities;
 using FitnessClub.Entities.Enum;
+using FitnessClub.Data;
+using Microsoft.Extensions.Logging;
 
 namespace FitnessClub.Repositories.Implementations;
 
 internal class TrainerRepository : ITrainerRepository
 {
-    public void CreateTrainer(Trainer trainer) { }
-    public void DeleteTrainer(int id) { }
-    public Trainer ReadTrainerById(int id) => Trainer.CreateEntity(0, string.Empty, string.Empty);
-    public IEnumerable<Trainer> ReadTrainers() => new List<Trainer>();
-    public void UpdateTrainer(Trainer trainer) { }
+    private readonly AppDbContext _context;
+    private readonly ILogger<TrainerRepository> _logger;
+
+    public TrainerRepository(AppDbContext context, ILogger<TrainerRepository> logger)
+    {
+        _context = context;
+        _logger = logger;
+    }
+
+    public IEnumerable<Trainer> ReadTrainers()
+    {
+        _logger.LogInformation("Получение всех тренеров");
+        return _context.Trainers.ToList();
+    }
+
+    public Trainer ReadTrainerById(int id)
+    {
+        _logger.LogInformation($"Получение тренера по Id: {id}");
+        return _context.Trainers.FirstOrDefault(t => t.Id == id)!;
+    }
+
+    public void CreateTrainer(Trainer trainer)
+    {
+        _logger.LogInformation($"Создание тренера: {trainer.FullName}");
+        _context.Trainers.Add(trainer);
+        _context.SaveChanges();
+    }
+
+    public void UpdateTrainer(Trainer trainer)
+    {
+        _logger.LogInformation($"Обновление тренера: {trainer.Id}");
+        _context.Trainers.Update(trainer);
+        _context.SaveChanges();
+    }
+
+    public void DeleteTrainer(int id)
+    {
+        _logger.LogInformation($"Удаление тренера: {id}");
+        var trainer = _context.Trainers.Find(id);
+        if (trainer != null)
+        {
+            _context.Trainers.Remove(trainer);
+            _context.SaveChanges();
+        }
+    }
 }

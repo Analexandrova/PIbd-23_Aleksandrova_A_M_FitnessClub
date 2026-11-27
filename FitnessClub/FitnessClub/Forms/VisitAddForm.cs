@@ -59,7 +59,7 @@ namespace FitnessClub.Forms
                     _visitId ?? 0,
                     (int)comboBoxClient.SelectedValue!,
                     (int)comboBoxClass.SelectedValue!,
-                    DateTime.Now
+                    DateTime.UtcNow
                 );
 
                 if (_visitId.HasValue) _visitRepository.UpdateVisit(visit);
@@ -69,7 +69,7 @@ namespace FitnessClub.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message, "Ошибка при сохранении", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(ex.InnerException?.Message ?? ex.Message, "Ошибка при сохранении", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 

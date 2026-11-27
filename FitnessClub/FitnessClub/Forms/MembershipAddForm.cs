@@ -55,12 +55,11 @@ namespace FitnessClub.Forms
                 if (comboBoxClient.SelectedIndex < 0 || comboBoxType.SelectedIndex < 0)
                     throw new Exception("Имеются незаполненные поля");
 
-                // Если _membershipId имеет значение, значит это редактирование, иначе создание
                 var membership = Membership.CreateOperation(
                     _membershipId ?? 0,
                     (int)comboBoxClient.SelectedValue!,
                     (int)comboBoxType.SelectedValue!,
-                    DateTime.Now
+                    DateTime.UtcNow
                 );
 
                 if (_membershipId.HasValue) _membershipRepository.UpdateMembership(membership);
@@ -70,7 +69,7 @@ namespace FitnessClub.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message, "Ошибка при сохранении", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(ex.InnerException?.Message ?? ex.Message, "Ошибка при сохранении", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 

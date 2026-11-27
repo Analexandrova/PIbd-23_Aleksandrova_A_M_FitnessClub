@@ -3,15 +3,20 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.ComponentModel.DataAnnotations;
 
 namespace FitnessClub.Entities;
 
 public class Membership
 {
-    public int Id { get; private set; }
-    public int ClientId { get; private set; }
-    public int MembershipTypeId { get; private set; }
-    public DateTime PurchaseDate { get; private set; }
+    [Key]
+    public int Id { get; protected set; }
+
+    public int ClientId { get; protected set; }
+    public int MembershipTypeId { get; protected set; }
+    public DateTime PurchaseDate { get; protected set; }
+
+    protected Membership() { }
 
     public static Membership CreateOperation(int id, int clientId, int membershipTypeId, DateTime purchaseDate)
     {
