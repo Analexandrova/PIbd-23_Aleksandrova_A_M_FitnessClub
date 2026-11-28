@@ -1,13 +1,13 @@
-﻿using System;
+﻿using FitnessClub.Data;
+using FitnessClub.Entities;
+using FitnessClub.Entities.Enum;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using FitnessClub.Entities;
-using FitnessClub.Entities.Enum;
-using FitnessClub.Data;
-using FitnessClub.Entities;
-using Microsoft.Extensions.Logging;
 
 namespace FitnessClub.Repositories.Implementations;
 
@@ -25,16 +25,15 @@ internal class VisitRepository : IVisitRepository
     public IEnumerable<Visit> ReadVisits()
     {
         _logger.LogInformation("Получение всех посещений");
-        return _context.Visits.ToList();
+        return _context.Visits.AsNoTracking().ToList();
     }
 
     public Visit ReadVisitById(int id)
     {
         _logger.LogInformation($"Получение посещения по Id: {id}");
-        return _context.Visits.FirstOrDefault(v => v.Id == id)!;
+        return _context.Visits.AsNoTracking().FirstOrDefault(v => v.Id == id)!;
     }
 
-    // ⚠️ Транзакция для связи многие-ко-многим
     public void CreateVisit(Visit visit)
     {
         _logger.LogInformation($"Создание посещения: клиент {visit.ClientId} -> занятие {visit.ClassId}");
@@ -58,8 +57,12 @@ internal class VisitRepository : IVisitRepository
     public void UpdateVisit(Visit visit)
     {
         _logger.LogInformation($"Обновление посещения: {visit.Id}");
-        _context.Visits.Update(visit);
-        _context.SaveChanges();
+        var existing = _context.Visits.Find(visit.Id);
+        if (existing != null)
+        {
+            _context.Entry(existing).CurrentValues.SetValues(visit);
+            _context.SaveChanges();
+        }
     }
 
     public void DeleteVisit(int id)

@@ -1,12 +1,13 @@
-﻿using System;
+﻿using FitnessClub.Data;
+using FitnessClub.Entities;
+using FitnessClub.Entities.Enum;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using FitnessClub.Entities;
-using FitnessClub.Entities.Enum;
-using FitnessClub.Data;
-using Microsoft.Extensions.Logging;
 
 namespace FitnessClub.Repositories.Implementations;
 
@@ -24,13 +25,13 @@ internal class TrainerRepository : ITrainerRepository
     public IEnumerable<Trainer> ReadTrainers()
     {
         _logger.LogInformation("Получение всех тренеров");
-        return _context.Trainers.ToList();
+        return _context.Trainers.AsNoTracking().ToList();
     }
 
     public Trainer ReadTrainerById(int id)
     {
         _logger.LogInformation($"Получение тренера по Id: {id}");
-        return _context.Trainers.FirstOrDefault(t => t.Id == id)!;
+        return _context.Trainers.AsNoTracking().FirstOrDefault(t => t.Id == id)!;
     }
 
     public void CreateTrainer(Trainer trainer)
@@ -43,8 +44,12 @@ internal class TrainerRepository : ITrainerRepository
     public void UpdateTrainer(Trainer trainer)
     {
         _logger.LogInformation($"Обновление тренера: {trainer.Id}");
-        _context.Trainers.Update(trainer);
-        _context.SaveChanges();
+        var existing = _context.Trainers.Find(trainer.Id);
+        if (existing != null)
+        {
+            _context.Entry(existing).CurrentValues.SetValues(trainer);
+            _context.SaveChanges();
+        }
     }
 
     public void DeleteTrainer(int id)

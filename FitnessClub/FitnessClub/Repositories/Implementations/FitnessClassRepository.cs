@@ -1,12 +1,13 @@
-﻿using System;
+﻿using FitnessClub.Data;
+using FitnessClub.Entities;
+using FitnessClub.Entities.Enum;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using FitnessClub.Entities.Enum;
-using FitnessClub.Entities;
-using FitnessClub.Data;
-using Microsoft.Extensions.Logging;
 
 namespace FitnessClub.Repositories.Implementations;
 
@@ -24,13 +25,13 @@ internal class FitnessClassRepository : IFitnessClassRepository
     public IEnumerable<FitnessClass> ReadClasses()
     {
         _logger.LogInformation("Получение всех занятий");
-        return _context.FitnessClasses.ToList();
+        return _context.FitnessClasses.AsNoTracking().ToList();
     }
 
     public FitnessClass ReadClassById(int id)
     {
         _logger.LogInformation($"Получение занятия по Id: {id}");
-        return _context.FitnessClasses.FirstOrDefault(c => c.Id == id)!;
+        return _context.FitnessClasses.AsNoTracking().FirstOrDefault(c => c.Id == id)!;
     }
 
     public void CreateClass(FitnessClass fitnessClass)
@@ -43,8 +44,12 @@ internal class FitnessClassRepository : IFitnessClassRepository
     public void UpdateClass(FitnessClass fitnessClass)
     {
         _logger.LogInformation($"Обновление занятия: {fitnessClass.Id}");
-        _context.FitnessClasses.Update(fitnessClass);
-        _context.SaveChanges();
+        var existing = _context.FitnessClasses.Find(fitnessClass.Id);
+        if (existing != null)
+        {
+            _context.Entry(existing).CurrentValues.SetValues(fitnessClass);
+            _context.SaveChanges();
+        }
     }
 
     public void DeleteClass(int id)

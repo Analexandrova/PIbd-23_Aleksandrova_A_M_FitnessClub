@@ -1,12 +1,13 @@
-﻿using System;
+﻿using FitnessClub.Data;
+using FitnessClub.Entities;
+using FitnessClub.Entities.Enum;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using FitnessClub.Entities.Enum;
-using FitnessClub.Entities;
-using FitnessClub.Data;
-using Microsoft.Extensions.Logging;
 
 namespace FitnessClub.Repositories.Implementations;
 
@@ -24,13 +25,13 @@ internal class MembershipRepository : IMembershipRepository
     public IEnumerable<Membership> ReadMemberships()
     {
         _logger.LogInformation("Получение всех продаж абонементов");
-        return _context.Memberships.ToList();
+        return _context.Memberships.AsNoTracking().ToList();
     }
 
     public Membership ReadMembershipById(int id)
     {
         _logger.LogInformation($"Получение абонемента по Id: {id}");
-        return _context.Memberships.FirstOrDefault(m => m.Id == id)!;
+        return _context.Memberships.AsNoTracking().FirstOrDefault(m => m.Id == id)!;
     }
 
     public void CreateMembership(Membership membership)
@@ -43,8 +44,12 @@ internal class MembershipRepository : IMembershipRepository
     public void UpdateMembership(Membership membership)
     {
         _logger.LogInformation($"Обновление абонемента: {membership.Id}");
-        _context.Memberships.Update(membership);
-        _context.SaveChanges();
+        var existing = _context.Memberships.Find(membership.Id);
+        if (existing != null)
+        {
+            _context.Entry(existing).CurrentValues.SetValues(membership);
+            _context.SaveChanges();
+        }
     }
 
     public void DeleteMembership(int id)
