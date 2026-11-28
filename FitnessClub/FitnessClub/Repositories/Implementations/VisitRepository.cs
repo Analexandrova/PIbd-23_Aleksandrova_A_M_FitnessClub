@@ -34,6 +34,7 @@ internal class VisitRepository : IVisitRepository
         return _context.Visits.AsNoTracking().FirstOrDefault(v => v.Id == id)!;
     }
 
+
     public void CreateVisit(Visit visit)
     {
         _logger.LogInformation($"Создание посещения: клиент {visit.ClientId} -> занятие {visit.ClassId}");

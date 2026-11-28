@@ -21,7 +21,13 @@
             this.menuItemMemberships = new System.Windows.Forms.ToolStripMenuItem();
             this.menuItemFitnessClasses = new System.Windows.Forms.ToolStripMenuItem();
             this.menuItemVisits = new System.Windows.Forms.ToolStripMenuItem();
+
+            // НОВОЕ: Меню "Отчеты"
             this.menuReports = new System.Windows.Forms.ToolStripMenuItem();
+            this.menuItemWordReport = new System.Windows.Forms.ToolStripMenuItem();
+            this.menuItemExcelReport = new System.Windows.Forms.ToolStripMenuItem();
+            this.menuItemPdfReport = new System.Windows.Forms.ToolStripMenuItem();
+
             this.menuStripMain.SuspendLayout();
             this.SuspendLayout();
 
@@ -29,7 +35,7 @@
             this.menuStripMain.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
                 this.menuDirectories,
                 this.menuOperations,
-                this.menuReports});
+                this.menuReports}); // Добавили меню Отчеты в основную панель
             this.menuStripMain.Location = new System.Drawing.Point(0, 0);
             this.menuStripMain.Name = "menuStripMain";
             this.menuStripMain.Size = new System.Drawing.Size(800, 24);
@@ -81,9 +87,29 @@
             this.menuItemVisits.Text = "Посещения";
             this.menuItemVisits.Click += new System.EventHandler(this.VisitsMenuItem_Click);
 
+            // ============ НОВОЕ: МЕНЮ ОТЧЕТЫ ============
             // menuReports
+            this.menuReports.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+                this.menuItemWordReport,
+                this.menuItemExcelReport,
+                this.menuItemPdfReport});
             this.menuReports.Name = "menuReports";
             this.menuReports.Text = "Отчеты";
+
+            // menuItemWordReport
+            this.menuItemWordReport.Name = "menuItemWordReport";
+            this.menuItemWordReport.Text = "Справочники (Word)";
+            this.menuItemWordReport.Click += new System.EventHandler(this.WordReportMenuItem_Click);
+
+            // menuItemExcelReport
+            this.menuItemExcelReport.Name = "menuItemExcelReport";
+            this.menuItemExcelReport.Text = "Операции (Excel)";
+            this.menuItemExcelReport.Click += new System.EventHandler(this.ExcelReportMenuItem_Click);
+
+            // menuItemPdfReport
+            this.menuItemPdfReport.Name = "menuItemPdfReport";
+            this.menuItemPdfReport.Text = "Диаграмма (PDF)";
+            this.menuItemPdfReport.Click += new System.EventHandler(this.PdfReportMenuItem_Click);
 
             // MainForm
             this.ClientSize = new System.Drawing.Size(800, 450);
@@ -106,6 +132,10 @@
         private System.Windows.Forms.ToolStripMenuItem menuItemMemberships;
         private System.Windows.Forms.ToolStripMenuItem menuItemFitnessClasses;
         private System.Windows.Forms.ToolStripMenuItem menuItemVisits;
+        // НОВЫЕ ПОЛЯ
         private System.Windows.Forms.ToolStripMenuItem menuReports;
+        private System.Windows.Forms.ToolStripMenuItem menuItemWordReport;
+        private System.Windows.Forms.ToolStripMenuItem menuItemExcelReport;
+        private System.Windows.Forms.ToolStripMenuItem menuItemPdfReport;
     }
 }
