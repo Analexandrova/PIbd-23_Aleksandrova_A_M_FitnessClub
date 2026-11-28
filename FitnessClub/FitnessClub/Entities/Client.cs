@@ -4,21 +4,32 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
+using System.ComponentModel.DataAnnotations;
+
 namespace FitnessClub.Entities;
 
 public class Client
 {
-    public int Id { get; private set; }
-    public string FullName { get; private set; } = string.Empty;
-    public string Phone { get; private set; } = string.Empty;
+    [Key]
+    public int Id { get; protected set; }
+
+    [Required]
+    [MaxLength(200)]
+    public string FullName { get; protected set; } = string.Empty;
+
+    [Required]
+    [MaxLength(20)]
+    public string Phone { get; protected set; } = string.Empty;
+
+    protected Client() { }
 
     public static Client CreateEntity(int id, string fullName, string phone)
     {
         return new Client
         {
             Id = id,
-            FullName = fullName ?? string.Empty, // Защита от null
-            Phone = phone ?? string.Empty        // Защита от null
+            FullName = fullName ?? string.Empty,
+            Phone = phone ?? string.Empty
         };
     }
 }

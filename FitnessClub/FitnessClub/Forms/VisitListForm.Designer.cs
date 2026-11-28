@@ -21,6 +21,7 @@
             this.dataGridViewData.AllowUserToAddRows = false;
             this.dataGridViewData.RowHeadersVisible = false;
             this.dataGridViewData.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dataGridViewData.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
 
             this.panelRight.Controls.Add(this.buttonDel);
             this.panelRight.Controls.Add(this.buttonUpd);

@@ -4,16 +4,25 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.ComponentModel.DataAnnotations;
 
 namespace FitnessClub.Entities;
 
 public class FitnessClass
 {
-    public int Id { get; private set; }
-    public int TrainerId { get; private set; }
-    public string Name { get; private set; } = string.Empty;
-    public WeekDays ScheduleDays { get; private set; }
-    public int MaxPlaces { get; private set; }
+    [Key]
+    public int Id { get; protected set; }
+
+    public int TrainerId { get; protected set; }
+
+    [Required]
+    [MaxLength(100)]
+    public string Name { get; protected set; } = string.Empty;
+
+    public WeekDays ScheduleDays { get; protected set; }
+    public int MaxPlaces { get; protected set; }
+
+    protected FitnessClass() { }
 
     public static FitnessClass CreateOperation(int id, int trainerId, string name, WeekDays scheduleDays, int maxPlaces)
     {
